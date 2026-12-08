@@ -1,5 +1,9 @@
 # Arquitectura
 
+![Arquitectura](assets/arquitectura.svg)
+
+![Flujo de una consulta](assets/flujo.svg)
+
 ## Contexto
 
 El sistema acepta preguntas arbitrarias. No intenta conocer de antemano el dominio de la consulta.

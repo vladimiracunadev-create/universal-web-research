@@ -106,6 +106,8 @@ variantes de la consulta y gasta más.
 
 ## Qué se guarda hoy
 
+![Qué se guarda](assets/datos.svg)
+
 | Dato | Se guarda | Dónde | Cuánto dura |
 |---|---|---|---|
 | Respuestas de los buscadores | Sí | `~/.cache/universal-web-research/cache.sqlite3` | Válidas 1 hora; el archivo no se limpia solo |

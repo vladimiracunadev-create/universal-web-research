@@ -22,6 +22,8 @@ flowchart TD
 
 ![Interfaz web](assets/02-buscar.png)
 
+Todo el material: [mapa de la documentación](mapa.md).
+
 Repositorio: [universal-web-research](https://github.com/vladimiracunadev-create/universal-web-research)
 
 ## Cómo ejecutarlo

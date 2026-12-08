@@ -1,5 +1,7 @@
 # Seguridad
 
+![Fronteras de confianza](assets/seguridad.svg)
+
 ## Modelo de amenazas
 
 ```mermaid

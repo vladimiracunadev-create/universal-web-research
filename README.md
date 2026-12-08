@@ -92,21 +92,9 @@ La configuración de SearXNG incluida deja fuera Google y Startpage. Detalle en 
 
 ## 🧭 Cómo funciona
 
-```mermaid
-flowchart LR
-    U[👤 Pregunta] --> A[🔀 Agregador<br/>+ caché]
-    A --> M[Mwmbl]
-    A --> G[Marginalia]
-    A --> S[SearXNG]
-    M --> D[Fusión sin duplicados]
-    G --> D
-    S --> D
-    D --> F[🛡️ Descarga segura]
-    F --> E[Extracción HTML/PDF]
-    E --> R[Ranking explicable]
-    R --> C[📋 Evidencia citada]
-    F -. falla .-> N[Resumen del buscador<br/>marcado como tal] --> R
-```
+![Arquitectura](docs/assets/arquitectura.svg)
+
+![Flujo de una consulta](docs/assets/flujo.svg)
 
 - **Evidencia etiquetada:** cada fuente dice si se leyó la página (`page`) o solo el resumen del buscador (`snippet`).
 - **Falla suave:** si un buscador o una página fallan, los demás continúan y el aviso queda en la respuesta.
@@ -124,7 +112,7 @@ flowchart LR
 
 ## 📖 Documentación
 
-[**Manual de usuario**](docs/guia.md) · [**Puesta en marcha, costos y almacenamiento**](docs/despliegue.md) · [Preguntas frecuentes](src/universal_web_research/web/manual.md) · [Arquitectura](docs/architecture.md) · [API](docs/api.md) · [Proveedores](docs/providers.md) · [Ranking](docs/ranking.md) · [Seguridad](docs/security.md) · [Operaciones](docs/operations.md) · [Plan](docs/roadmap.md) · [Decisiones](docs/adr/README.md)
+[**Mapa de la documentación**](docs/mapa.md) · [**Manual de usuario**](docs/guia.md) · [**Puesta en marcha, costos y almacenamiento**](docs/despliegue.md) · [Preguntas frecuentes](src/universal_web_research/web/manual.md) · [Arquitectura](docs/architecture.md) · [API](docs/api.md) · [Proveedores](docs/providers.md) · [Ranking](docs/ranking.md) · [Seguridad](docs/security.md) · [Operaciones](docs/operations.md) · [Plan](docs/roadmap.md) · [Decisiones](docs/adr/README.md) · [Documentación de sistema](docs/system-documentation)
 
 ## 🧪 Desarrollo
 

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal Web Research · buscar sin depender de Google</title>
+<meta name="description" content="Buscador e investigador web local: índices independientes, sin claves obligatorias y con la fuente de cada resultado a la vista.">
+<meta property="og:title" content="Universal Web Research">
+<meta property="og:description" content="Busca e investiga en la web sin depender de Google.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vladimiracunadev-create.github.io/universal-web-research/assets/02-buscar.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='13' cy='13' r='9' fill='none' stroke='%2367e8f9' stroke-width='4'/%3E%3Cpath d='M20 20l9 9' stroke='%2367e8f9' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: dark; --bg:#0b1222; --card:#1e293b; --line:#334155; --text:#e2e8f0; --muted:#94a3b8; --accent:#67e8f9; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui, "Segoe UI", sans-serif; }
+  a { color:var(--accent); }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
+  nav { display:flex; flex-wrap:wrap; gap:18px; align-items:center; padding:18px 0; }
+  nav strong { margin-right:auto; }
+  nav a { text-decoration:none; }
+  header { text-align:center; padding:48px 0 24px; }
+  h1 { font-size:clamp(30px, 6vw, 52px); line-height:1.15; margin:0 0 16px; }
+  h2 { font-size:26px; margin:64px 0 16px; }
+  .lead { color:var(--muted); font-size:19px; max-width:640px; margin:0 auto 28px; }
+  .btn { display:inline-block; padding:12px 22px; border-radius:10px; border:1px solid var(--line); text-decoration:none; margin:4px; font-weight:600; }
+  .btn.main { background:#0e7490; border-color:#0e7490; color:#fff; }
+  img { max-width:100%; height:auto; display:block; margin:0 auto; border-radius:14px; border:1px solid var(--line); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
+  .card { background:var(--card); border-radius:14px; padding:18px 20px; }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--muted); }
+  figure { margin:0; }
+  figcaption { color:var(--muted); text-align:center; margin-top:8px; font-size:14px; }
+  pre { background:var(--card); border-radius:12px; padding:16px; overflow-x:auto; }
+  .scroll { overflow-x:auto; }
+  .scroll img { min-width:640px; }
+  footer { color:var(--muted); border-top:1px solid var(--line); margin-top:64px; padding:24px 0 40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Secciones">
+    <strong>🌐 Universal Web Research</strong>
+    <a href="#pantallas">Pantallas</a>
+    <a href="#arquitectura">Arquitectura</a>
+    <a href="#instalar">Instalar</a>
+    <a href="#limites">Límites</a>
+    <a href="docs/">Documentación</a>
+    <a href="https://github.com/vladimiracunadev-create/universal-web-research">GitHub</a>
+  </nav>
+
+  <header>
+    <h1>Busca en la web<br>sin depender de Google</h1>
+    <p class="lead">Un buscador que corre en tu equipo, consulta índices independientes y muestra de dónde sale cada resultado. Sin cuentas ni claves obligatorias.</p>
+    <a class="btn main" href="#instalar">Instalar</a>
+    <a class="btn" href="docs/guia/">Manual con pantallas</a>
+    <p class="lead" style="font-size:14px;margin-top:14px">Versión 0.2.0 · alfa · MIT · Esta página es informativa: el buscador se ejecuta en tu equipo.</p>
+  </header>
+
+  <img src="assets/02-buscar.png" width="1000" height="760" alt="Resultados de una búsqueda con el buscador que entregó cada uno y un aviso de Marginalia">
+
+  <h2>Qué hace</h2>
+  <div class="grid">
+    <div class="card"><h3>🔎 Buscar</h3><p>Enlaces ordenados de Mwmbl, Marginalia y tu propio SearXNG.</p></div>
+    <div class="card"><h3>📖 Investigar</h3><p>Abre las páginas, extrae el texto y marca cuáles leyó de verdad.</p></div>
+    <div class="card"><h3>💬 Ayuda integrada</h3><p>Un chat que explica cómo usarlo desde el manual, sin IA ni red.</p></div>
+    <div class="card"><h3>🤖 Claude Code</h3><p>Skill <code>buscar-web</code> y agente <code>investigador-web</code>.</p></div>
+    <div class="card"><h3>⌨️ Terminal y API</h3><p>Comando <code>uwr</code> y API local con documentación interactiva.</p></div>
+    <div class="card"><h3>🛡️ Descarga defensiva</h3><p>Solo direcciones públicas, tamaño limitado y respeto de robots.txt.</p></div>
+  </div>
+
+  <h2 id="pantallas">Pantallas reales</h2>
+  <div class="grid">
+    <figure><img src="assets/03-investigar.png" width="1000" height="760" loading="lazy" alt="Investigación con páginas marcadas como leídas"><figcaption>Investigar: páginas leídas y fallos avisados</figcaption></figure>
+    <figure><img src="assets/04-ayuda.png" width="1000" height="760" loading="lazy" alt="Chat de ayuda respondiendo cómo detener el servidor"><figcaption>Chat de ayuda</figcaption></figure>
+    <figure><img src="assets/05-api.png" width="1000" height="760" loading="lazy" alt="Documentación interactiva de la API"><figcaption>API local</figcaption></figure>
+  </div>
+
+  <h2 id="arquitectura">Arquitectura</h2>
+  <div class="scroll"><img src="assets/arquitectura.svg" width="960" height="500" alt="Diagrama de arquitectura: clientes, API local, caché, descarga segura y buscadores"></div>
+  <h2>Qué pasa con una consulta</h2>
+  <div class="scroll"><img src="assets/flujo.svg" width="1150" height="370" loading="lazy" alt="Diagrama de siete pasos, de la pregunta a la respuesta con fuentes"></div>
+
+  <h2 id="instalar">Instalar</h2>
+  <p>Con <a href="https://docs.astral.sh/uv/">uv</a>:</p>
+  <pre><code>git clone https://github.com/vladimiracunadev-create/universal-web-research.git
+cd universal-web-research
+uv sync --no-dev
+uv run uwr serve</code></pre>
+  <p>Abre <code>http://127.0.0.1:8000</code>. Con Docker y SearXNG, o en un servidor: <a href="docs/despliegue/">puesta en marcha, costos y almacenamiento</a>.</p>
+
+  <h2 id="limites">Límites honestos</h2>
+  <div class="grid">
+    <div class="card"><h3>Cobertura menor</h3><p>Los índices independientes son mucho más pequeños que Google.</p></div>
+    <div class="card"><h3>Sin índice ni historial propios</h3><p>Están en el plan; hoy no existen.</p></div>
+    <div class="card"><h3>No es anónimo ni tiene contraseña</h3><p>La consulta viaja a cada buscador. No lo publiques en internet.</p></div>
+  </div>
+
+  <h2>Plan</h2>
+  <div class="scroll"><img src="assets/plan.svg" width="960" height="280" loading="lazy" alt="Línea de tiempo de la versión 0.2 a la 1.0"></div>
+
+  <footer>MIT © 2026 Vladimir Acuña · <a href="https://github.com/vladimiracunadev-create">Más proyectos</a></footer>
+</div>
+</body>
+</html>

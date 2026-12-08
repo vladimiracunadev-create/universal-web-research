@@ -2,9 +2,11 @@ site_name: Universal Web Research
 site_description: Búsqueda e investigación web sin depender de Google, con fuentes a la vista
 repo_name: universal-web-research
 repo_url: https://github.com/vladimiracunadev-create/universal-web-research
-site_url: https://vladimiracunadev-create.github.io/universal-web-research/
+site_url: https://vladimiracunadev-create.github.io/universal-web-research/docs/
 theme:
   name: material
+  language: es
+  font: false
   features:
     - navigation.tabs
     - navigation.sections
@@ -20,18 +22,41 @@ theme:
       accent: cyan
 nav:
   - Inicio: index.md
-  - Manual de usuario: guia.md
-  - Puesta en marcha y costos: despliegue.md
-  - Preguntas frecuentes: manual.md
-  - Arquitectura: architecture.md
-  - API: api.md
-  - Proveedores: providers.md
-  - Ranking: ranking.md
-  - Seguridad: security.md
-  - Operaciones: operations.md
-  - Observabilidad: observability.md
-  - Plan: roadmap.md
-  - ADRs: adr/README.md
+  - Mapa: mapa.md
+  - Usar:
+      - Manual de usuario: guia.md
+      - Preguntas frecuentes: manual.md
+      - Solución de problemas: problemas.md
+  - Instalar:
+      - Requisitos: requisitos.md
+      - Puesta en marcha y costos: despliegue.md
+      - Comandos: comandos.md
+      - Operaciones: operations.md
+  - Producto:
+      - Ficha: catalogo.md
+      - Limitaciones: limitaciones.md
+      - Privacidad: privacidad.md
+      - Plan: roadmap.md
+      - Licencia: licencia.md
+      - Para quien evalúa: reclutadores.md
+  - Técnica:
+      - Arquitectura: architecture.md
+      - API: api.md
+      - Proveedores: providers.md
+      - Ranking: ranking.md
+      - Seguridad: security.md
+      - Observabilidad: observability.md
+      - Pruebas: pruebas.md
+      - CI: ci.md
+      - Publicar una versión: release.md
+      - Glosario: glosario.md
+      - Decisiones:
+          - Índice: adr/README.md
+          - Proveedores: adr/0001-provider-agnostic.md
+          - Evidencia: adr/0002-evidence-first.md
+          - Descarga segura: adr/0003-safe-fetching.md
+exclude_docs: |
+  system-documentation/
 markdown_extensions:
   - pymdownx.snippets:
       check_paths: true

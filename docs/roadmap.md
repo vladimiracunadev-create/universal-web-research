@@ -6,6 +6,8 @@ La independencia se gana por capas: primero usar índices ajenos que no son Goog
 qué tan buenos son, y recién entonces indexar lo propio donde de verdad falte cobertura.
 No se busca indexar toda la web.
 
+![Plan en el tiempo](assets/plan.svg)
+
 ## Fases
 
 | Fase | Cuándo | Versión | Entrega | Se da por cumplida cuando |
