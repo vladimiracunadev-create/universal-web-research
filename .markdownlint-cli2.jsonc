@@ -1,5 +1,5 @@
 {
-  "config": { "MD013": false, "MD033": false, "MD041": false, "MD046": false, "MD001": false, "MD060": false },
+  "config": { "MD013": false, "MD033": false, "MD041": false, "MD046": false, "MD001": false, "MD060": false, "MD024": { "siblings_only": true } },
   "globs": ["**/*.md"],
   "ignores": [".venv/**", "site/**", ".pytest_cache/**"]
 }
