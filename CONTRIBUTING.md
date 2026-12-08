@@ -8,9 +8,10 @@
 4. Ejecutar:
 
 ```bash
-ruff check .
-pytest
-mypy src
+uv sync
+uv run ruff check .
+uv run pytest
+uv run mypy src
 ```
 
 1. Actualizar documentación cuando cambie un contrato público.
@@ -18,6 +19,7 @@ mypy src
 
 ## Convenciones
 
+- Dependencias con **uv, no pip**: `uv add <paquete>` (o `uv add --dev`) y confirmar `uv.lock`.
 - Código en inglés.
 - Documentación principal puede ser bilingüe, priorizando claridad.
 - Funciones pequeñas y testeables.

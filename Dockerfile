@@ -5,10 +5,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-COPY pyproject.toml README.md ./
+COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /usr/local/bin/uv
+COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
 
-RUN pip install --no-cache-dir . && useradd --create-home app
+RUN uv sync --locked --no-dev --no-editable && useradd --create-home app
+ENV PATH="/app/.venv/bin:$PATH"
 USER app
 
 EXPOSE 8000

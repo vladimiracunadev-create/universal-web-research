@@ -24,6 +24,15 @@ flowchart TD
 
 Repositorio: [universal-web-research](https://github.com/vladimiracunadev-create/universal-web-research)
 
+## Cómo ejecutarlo
+
+Con [uv](https://docs.astral.sh/uv/), no con pip:
+
+```bash
+uv sync --no-dev
+uv run uwr serve
+```
+
 ## Qué resuelve
 
 La arquitectura desacopla el problema de investigación del proveedor concreto de búsqueda y permite:

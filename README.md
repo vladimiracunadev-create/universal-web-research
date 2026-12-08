@@ -26,21 +26,20 @@ y entrega la evidencia ordenada y citada. **Funciona sin cuentas ni claves de AP
 
 ## 🚀 Inicio rápido
 
-Requiere Python 3.12 o superior.
+Requiere [uv](https://docs.astral.sh/uv/getting-started/installation/). El proyecto usa **uv, no pip**:
+uv crea el entorno, instala las versiones fijadas en `uv.lock` y consigue Python 3.12+ si falta.
 
 ```bash
 git clone https://github.com/vladimiracunadev-create/universal-web-research.git
 cd universal-web-research
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\Activate.ps1
-pip install -e .
+uv sync --no-dev
 ```
 
 | Quiero… | Comando |
 |---|---|
-| Ver enlaces ordenados | `uwr search "podman alternative to docker"` |
-| Leer las páginas y obtener evidencia en JSON | `uwr research "static site generators" --depth quick` |
-| Usar la interfaz web en `http://127.0.0.1:8000` | `uwr serve` |
+| Ver enlaces ordenados | `uv run uwr search "podman alternative to docker"` |
+| Leer las páginas y obtener evidencia en JSON | `uv run uwr research "static site generators" --depth quick` |
+| Usar la interfaz web en `http://127.0.0.1:8000` | `uv run uwr serve` |
 | Sumar mi propio SearXNG (con Docker) | `SEARXNG_URL=http://searxng:8080 docker compose --profile searxng up -d --build` |
 
 En PowerShell, para la última fila: `$env:SEARXNG_URL="http://searxng:8080"` y luego `docker compose --profile searxng up -d --build`.
@@ -97,10 +96,10 @@ flowchart LR
 ## 🧪 Desarrollo
 
 ```bash
-pip install -e ".[dev]"
-ruff check .
-mypy src
-pytest
+uv sync
+uv run ruff check .
+uv run mypy src
+uv run pytest
 ```
 
 ## 📄 Licencia

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The project uses uv instead of pip: `uv.lock`, CI, Docker and docs.
+
 ## 0.2.0 - 2026-12-08
 
 Primera versión pública.
