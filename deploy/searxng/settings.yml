@@ -1,0 +1,23 @@
+# SearXNG for Universal Web Research. Local use only (published on 127.0.0.1).
+# keep_only is an allow-list: Google and Startpage (Google results) are left out on purpose.
+use_default_settings:
+  engines:
+    keep_only:
+      - mojeek
+      - brave
+      - duckduckgo
+      - wikipedia
+      - github
+      - stackoverflow
+      - arxiv
+      - crossref
+server:
+  limiter: false
+  image_proxy: false
+search:
+  formats:
+    - html
+    - json
+engines:
+  - name: mojeek
+    disabled: false

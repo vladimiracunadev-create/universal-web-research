@@ -1,0 +1,39 @@
+site_name: Universal Web Research
+site_description: Búsqueda e investigación web sin depender de Google, con fuentes a la vista
+repo_name: universal-web-research
+repo_url: https://github.com/vladimiracunadev-create/universal-web-research
+site_url: https://vladimiracunadev-create.github.io/universal-web-research/
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - content.code.annotate
+  palette:
+    - scheme: slate
+      primary: indigo
+      accent: cyan
+    - scheme: default
+      primary: indigo
+      accent: cyan
+nav:
+  - Inicio: index.md
+  - Arquitectura: architecture.md
+  - API: api.md
+  - Proveedores: providers.md
+  - Ranking: ranking.md
+  - Seguridad: security.md
+  - Operaciones: operations.md
+  - Observabilidad: observability.md
+  - Plan: roadmap.md
+  - ADRs: adr/README.md
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
