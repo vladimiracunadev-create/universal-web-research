@@ -4,6 +4,8 @@
 
 ### Added
 
+- User guide with screenshots and a deployment, cost and storage guide.
+- User manual and help chat in the web interface (`POST /v1/help`).
 - Claude Code skill `buscar-web` and agent `investigador-web`.
 - `uwr search --json`.
 

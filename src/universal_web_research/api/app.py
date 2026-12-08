@@ -8,6 +8,7 @@ from universal_web_research.config import settings
 from universal_web_research.core.aggregate import SearchAggregator
 from universal_web_research.extract.extractor import UniversalExtractor
 from universal_web_research.fetch.fetcher import SafeFetcher
+from universal_web_research.help import HelpRequest, HelpResponse, answer
 from universal_web_research.models import (
     ResearchRequest,
     ResearchResponse,
@@ -53,6 +54,11 @@ async def index() -> FileResponse:
 @app.post("/v1/search", response_model=SearchResponse)
 async def search(request: SearchRequest) -> SearchResponse:
     return await build_engine().search(request)
+
+
+@app.post("/v1/help", response_model=HelpResponse)
+async def help_chat(request: HelpRequest) -> HelpResponse:
+    return answer(request.question)
 
 
 @app.get("/health")

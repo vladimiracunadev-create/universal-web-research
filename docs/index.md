@@ -20,7 +20,7 @@ flowchart TD
     K --> L[Respuesta + fuentes]
 ```
 
-![Interfaz web](assets/web-search.png)
+![Interfaz web](assets/02-buscar.png)
 
 Repositorio: [universal-web-research](https://github.com/vladimiracunadev-create/universal-web-research)
 

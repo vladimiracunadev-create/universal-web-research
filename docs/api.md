@@ -7,6 +7,11 @@ La documentación interactiva queda en `http://127.0.0.1:8000/docs`. La API no t
 
 Interfaz web.
 
+## `POST /v1/help`
+
+Chat de ayuda: `{ "question": "..." }` devuelve `title`, `answer` y `suggestions` desde el
+[manual](manual.md). No usa la red.
+
 ## `GET /health`
 
 Comprueba que el proceso está vivo.

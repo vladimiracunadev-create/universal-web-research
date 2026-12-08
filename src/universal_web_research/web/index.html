@@ -22,6 +22,15 @@
   article small { display:block; color:var(--muted); }
   article div { margin-top:6px; }
   #status { margin-top:18px; color:var(--muted); white-space:pre-line; overflow-wrap:anywhere; }
+  #help-toggle { position:fixed; right:16px; bottom:16px; background:#0e7490; border-color:#0e7490; color:#fff; border-radius:999px; }
+  #help { position:fixed; right:16px; bottom:76px; width:min(380px, calc(100vw - 32px)); max-height:min(70vh, 560px); display:flex; flex-direction:column; gap:8px; background:var(--bg); border:1px solid #334155; border-radius:14px; padding:12px; }
+  #help[hidden] { display:none; }
+  #help-log { overflow-y:auto; display:flex; flex-direction:column; gap:8px; font-size:14px; }
+  #help-log div { background:var(--card); border-radius:10px; padding:8px 12px; white-space:pre-line; overflow-wrap:anywhere; }
+  #help-log div.me { align-self:flex-end; background:#0e7490; color:#fff; }
+  #help-suggestions { display:flex; flex-wrap:wrap; gap:6px; }
+  #help-suggestions button { font-size:13px; padding:5px 10px; }
+  #help-form input { min-width:0; flex:1 1 180px; }
 </style>
 </head>
 <body>
@@ -36,6 +45,16 @@
   <div id="status" role="status"></div>
   <section id="results"></section>
 </main>
+<section id="help" aria-label="Ayuda de uso" hidden>
+  <strong>Ayuda de uso</strong>
+  <div id="help-log" role="log" aria-live="polite"></div>
+  <div id="help-suggestions"></div>
+  <form id="help-form">
+    <input id="help-q" aria-label="Pregunta de ayuda" placeholder="¿Cómo uso…?" required maxlength="300" autocomplete="off">
+    <button>Preguntar</button>
+  </form>
+</section>
+<button id="help-toggle" type="button" aria-expanded="false" aria-controls="help">💬 Ayuda</button>
 <script>
 const $ = (id) => document.getElementById(id);
 // textContent only: titles and snippets come from untrusted pages.
@@ -79,6 +98,55 @@ $("form").addEventListener("submit", async (event) => {
   } finally {
     buttons.forEach((b) => (b.disabled = false));
   }
+});
+
+// Help chat: answers come from web/manual.md and never leave this machine.
+const say = (text, who) => {
+  const bubble = el("div", text.replaceAll("`", ""), $("help-log"));
+  bubble.className = who || "";
+  return bubble;
+};
+const suggest = (titles) => {
+  $("help-suggestions").replaceChildren();
+  for (const title of titles) {
+    const button = el("button", title, $("help-suggestions"));
+    button.type = "button";
+    button.addEventListener("click", () => ask(title));
+  }
+};
+async function ask(question) {
+  say(question, "me");
+  suggest([]);
+  try {
+    const response = await fetch("/v1/help", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question }),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    say(data.answer).scrollIntoView({ block: "nearest" });
+    suggest(data.suggestions);
+  } catch (error) {
+    say(`No pude responder (${error.message}). ¿Sigue encendido el servidor?`);
+  }
+}
+$("help-toggle").addEventListener("click", () => {
+  const open = $("help").hidden;
+  $("help").hidden = !open;
+  $("help-toggle").setAttribute("aria-expanded", String(open));
+  if (!open) return;
+  if (!$("help-log").childElementCount) {
+    say("Hola. Pregúntame cómo usar el buscador.");
+    suggest(["¿Cómo busco algo?", "¿Qué diferencia hay entre Buscar e Investigar?", "¿Usa Google?"]);
+  }
+  $("help-q").focus();
+});
+$("help-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const question = $("help-q").value.trim();
+  $("help-q").value = "";
+  if (question) ask(question);
 });
 </script>
 </body>

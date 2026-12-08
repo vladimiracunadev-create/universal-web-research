@@ -16,9 +16,9 @@ y entrega la evidencia ordenada y citada. **Funciona sin cuentas ni claves de AP
 [![Madurez](https://img.shields.io/badge/madurez-alfa-bf8700)](docs/roadmap.md)
 [![Made in Chile](https://img.shields.io/badge/made_in-Chile-d52b1e)](https://github.com/vladimiracunadev-create)
 
-[**🌐 Sitio del proyecto**](https://vladimiracunadev-create.github.io/universal-web-research/) · [**🚀 Inicio rápido**](#-inicio-rápido) · [**🔎 Buscadores**](#-de-dónde-salen-los-resultados) · [**⚠️ Límites**](#️-límites-honestos) · [**🗺️ Plan**](docs/roadmap.md) · [**🤝 Contribuir**](CONTRIBUTING.md)
+[**🌐 Sitio del proyecto**](https://vladimiracunadev-create.github.io/universal-web-research/) · [**📘 Manual con pantallas**](docs/guia.md) · [**🚀 Inicio rápido**](#-inicio-rápido) · [**🔎 Buscadores**](#-de-dónde-salen-los-resultados) · [**⚠️ Límites**](#️-límites-honestos) · [**🗺️ Plan**](docs/roadmap.md) · [**🤝 Contribuir**](CONTRIBUTING.md)
 
-![Interfaz web local mostrando resultados de Mwmbl y SearXNG, y el aviso de que Marginalia respondió HTTP 429](docs/assets/web-search.png)
+![Interfaz web local mostrando resultados de Mwmbl y SearXNG, y el aviso de que Marginalia respondió HTTP 429](docs/assets/02-buscar.png)
 
 </div>
 
@@ -43,6 +43,14 @@ uv sync --no-dev
 | Sumar mi propio SearXNG (con Docker) | `SEARXNG_URL=http://searxng:8080 docker compose --profile searxng up -d --build` |
 
 En PowerShell, para la última fila: `$env:SEARXNG_URL="http://searxng:8080"` y luego `docker compose --profile searxng up -d --build`.
+
+Paso a paso por entorno, arquitectura, costos y qué se guarda: [Puesta en marcha](docs/despliegue.md).
+
+## 💬 Ayuda dentro de la web
+
+El botón **Ayuda** abre un chat que responde cómo usar el buscador con el [manual de uso](src/universal_web_research/web/manual.md).
+No usa inteligencia artificial: elige la sección que mejor coincide, y si no la encuentra lo dice.
+Para cambiar o agregar respuestas se edita solo el manual.
 
 ## 🤖 Usarlo desde Claude Code
 
@@ -116,7 +124,7 @@ flowchart LR
 
 ## 📖 Documentación
 
-[Arquitectura](docs/architecture.md) · [API](docs/api.md) · [Proveedores](docs/providers.md) · [Ranking](docs/ranking.md) · [Seguridad](docs/security.md) · [Operaciones](docs/operations.md) · [Plan](docs/roadmap.md) · [Decisiones](docs/adr/README.md)
+[**Manual de usuario**](docs/guia.md) · [**Puesta en marcha, costos y almacenamiento**](docs/despliegue.md) · [Preguntas frecuentes](src/universal_web_research/web/manual.md) · [Arquitectura](docs/architecture.md) · [API](docs/api.md) · [Proveedores](docs/providers.md) · [Ranking](docs/ranking.md) · [Seguridad](docs/security.md) · [Operaciones](docs/operations.md) · [Plan](docs/roadmap.md) · [Decisiones](docs/adr/README.md)
 
 ## 🧪 Desarrollo
 

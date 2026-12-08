@@ -1,0 +1,1 @@
+--8<-- "src/universal_web_research/web/manual.md"

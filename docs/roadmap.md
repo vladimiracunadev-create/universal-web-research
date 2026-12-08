@@ -11,7 +11,7 @@ No se busca indexar toda la web.
 | Fase | Cuándo | Versión | Entrega | Se da por cumplida cuando |
 |---|---|---|---|---|
 | 0 · Base | Diciembre 2026 | 0.2 | Mwmbl, Marginalia y SearXNG, interfaz web, CLI, CI | ✅ Hecha |
-| 1 · Medir | Enero – febrero 2027 | 0.3 | 50 preguntas reales (es/en) con fuentes esperadas, comando `uwr eval`, reintentos, clave propia de Marginalia | Hay una cifra de aciertos en los 10 primeros, por buscador |
+| 1 · Medir | Enero – febrero 2027 | 0.3 | 50 preguntas reales (es/en) con fuentes esperadas, comando `uwr eval`, reintentos, clave propia de Marginalia, historial de informes en SQLite ([diseño](despliegue.md)) | Hay una cifra de aciertos en los 10 primeros, por buscador |
 | 2 · Índice propio | Marzo – abril 2027 | 0.4 | Proveedor `local` con SQLite FTS5 sobre una lista de sitios elegidos, leídos por sitemap y RSS | 10.000 páginas y mejora medida frente a la fase 1 |
 | 3 · Rastreo continuo | Mayo – agosto 2027 | 0.5 | Rastreador incremental con cortesía por dominio, deduplicación de contenido, ranking BM25 | 100.000 páginas actualizadas semanalmente en un equipo doméstico |
 | 4 · Respuestas | Septiembre – diciembre 2027 | 0.6 | Síntesis opcional con modelo local (Ollama) citando cada frase, servidor MCP para agentes | Ninguna afirmación sin cita en el conjunto de prueba |

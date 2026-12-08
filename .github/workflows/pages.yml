@@ -3,7 +3,7 @@ name: Pages
 on:
   push:
     branches: ["main"]
-    paths: ["docs/**", "mkdocs.yml", "uv.lock", ".github/workflows/pages.yml"]
+    paths: ["docs/**", "mkdocs.yml", "src/universal_web_research/web/manual.md", "uv.lock", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
