@@ -44,6 +44,31 @@ uv sync --no-dev
 
 En PowerShell, para la última fila: `$env:SEARXNG_URL="http://searxng:8080"` y luego `docker compose --profile searxng up -d --build`.
 
+## 🤖 Usarlo desde Claude Code
+
+| Pieza | Para qué |
+|---|---|
+| Skill [`buscar-web`](.claude/skills/buscar-web/SKILL.md) | Pides «busca con mi buscador…» y Claude usa `uwr` citando fuentes |
+| Agente [`investigador-web`](.claude/agents/investigador-web.md) | Le delegas una pregunta y devuelve un informe con citas |
+
+Al abrir Claude Code en este repositorio ya están disponibles. Para tenerlos en cualquier carpeta (PowerShell):
+
+```powershell
+uv tool install git+https://github.com/vladimiracunadev-create/universal-web-research
+```
+
+```powershell
+New-Item -ItemType Directory -Force $HOME/.claude/skills, $HOME/.claude/agents
+```
+
+```powershell
+Copy-Item -Recurse -Force .claude/skills/buscar-web $HOME/.claude/skills/
+```
+
+```powershell
+Copy-Item -Force .claude/agents/investigador-web.md $HOME/.claude/agents/
+```
+
 ## 🔎 De dónde salen los resultados
 
 | Buscador | Índice | Clave | Se usa por defecto |

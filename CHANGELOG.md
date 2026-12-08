@@ -2,8 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Claude Code skill `buscar-web` and agent `investigador-web`.
+- `uwr search --json`.
+
 ### Changed
 
+- The search cache now lives in the user's home folder.
 - The project uses uv instead of pip: `uv.lock`, CI, Docker and docs.
 
 ## 0.2.0 - 2026-12-08

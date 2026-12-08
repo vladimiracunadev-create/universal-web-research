@@ -20,7 +20,7 @@ curl http://localhost:8000/health
 |---|---:|---|
 | `REQUEST_TIMEOUT_SECONDS` | 12 | timeout por request |
 | `MAX_DOCUMENT_BYTES` | 5000000 | límite por documento |
-| `CACHE_PATH` | `.data/cache.sqlite3` | cache SQLite |
+| `CACHE_PATH` | `~/.cache/universal-web-research/cache.sqlite3` | cache SQLite |
 | `CACHE_TTL_SECONDS` | 3600 | vigencia de la caché de búsquedas |
 | `SEARCH_PROVIDERS` | `auto` | proveedores activos |
 | `RESPECT_ROBOTS` | `true` | respeta reglas robots.txt |

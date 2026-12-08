@@ -18,11 +18,18 @@ def _utf8() -> None:
 
 
 @app.command()
-def search(query: str, max_results: int = 10) -> None:
+def search(
+    query: str,
+    max_results: int = 10,
+    as_json: bool = typer.Option(False, "--json", help="Machine-readable output."),
+) -> None:
     """Search the web and list ranked links (no page downloads)."""
     _utf8()
     request = SearchRequest(query=query, max_results=max_results)
     response = asyncio.run(build_engine().search(request))
+    if as_json:
+        typer.echo(response.model_dump_json(indent=2))
+        return
     for number, item in enumerate(response.results, start=1):
         typer.echo(f"{number:>2}. {item.title}  [{item.provider}]\n    {item.url}")
         if item.snippet:

@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     request_timeout_seconds: float = 12.0
     max_document_bytes: int = 5_000_000
     respect_robots: bool = True
-    cache_path: Path = Path(".data/cache.sqlite3")
+    cache_path: Path = Path.home() / ".cache" / "universal-web-research" / "cache.sqlite3"
 
     cache_ttl_seconds: int = 3600
 
