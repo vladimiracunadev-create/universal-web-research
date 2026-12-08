@@ -24,7 +24,7 @@ curl http://localhost:8000/health
 | `CACHE_TTL_SECONDS` | 3600 | vigencia de la caché de búsquedas |
 | `SEARCH_PROVIDERS` | `auto` | proveedores activos |
 | `RESPECT_ROBOTS` | `true` | respeta reglas robots.txt |
-| `LOG_LEVEL` | `INFO` | nivel de logs |
+| `LOG_LEVEL` | `INFO` | reservada: hoy no tiene efecto |
 
 ## Producción
 

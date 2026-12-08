@@ -22,6 +22,8 @@ entre proveedores.
 
 Si existe fecha, los documentos recientes reciben mayor ponderación. La ausencia de fecha no implica falsedad.
 
+Hoy ningún proveedor entrega fecha, así que este factor vale lo mismo para todos los resultados.
+
 ## Authority
 
 Heurística base por dominio:

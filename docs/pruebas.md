@@ -16,6 +16,7 @@ uv run pytest
 
 ## Lo que no está cubierto
 
+- El descargador y `robots.txt` están poco cubiertos; la API y la terminal no tienen pruebas.
 - No hay pruebas contra los buscadores reales: las respuestas se simulan.
 - No hay pruebas automáticas de la interfaz web; se revisa a mano en el navegador.
 - No hay medición de calidad de resultados ni pruebas de carga.

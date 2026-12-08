@@ -23,7 +23,7 @@ El proyecto procesa URLs y contenido externo no confiable. Por ello, la segurida
 - esquemas HTTP/HTTPS solamente;
 - bloqueo de hosts localhost y redes privadas;
 - user-agent explícito;
-- respeto básico de `robots.txt`;
+- respeto básico de `robots.txt` (si no se puede leer, por redirección o error, se permite la descarga);
 - claves sólo por variables de entorno;
 - no persistencia de secretos;
 - separación entre evidencia y síntesis.
